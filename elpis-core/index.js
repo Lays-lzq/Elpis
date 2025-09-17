@@ -53,7 +53,7 @@ module.exports = {
       require(`${app.businessPath}${sep}middleware.js`)(app)
       console.log(`-- [start] load global Middleware done --`)
     }catch(e) {
-      console.log('[exception] there is no middleware file.');
+      console.log('[exception] there is no global middleware file.');
     }
 
     // 注册路由
