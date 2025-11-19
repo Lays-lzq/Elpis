@@ -28,7 +28,7 @@ module.exports = (app) => {
     let name = path.resolve(file)
 
     // 截取路径 app/controllers/customModule/custom-controller.js => customModule/custom-controller
-    name = name.substring(name.lastIndexOf(`controller${sep}`) + `controllers${sep}`.length, name.lastIndexOf('.'))
+    name = name.substring(name.lastIndexOf(`controller${sep}`) + `controller${sep}`.length, name.lastIndexOf('.'))
 
     // 把 '-' 统一改为驼峰式 custom-module/custom-controller.js => customModule.customController
     name = name.replace(/[_-][a-z]/ig, (s) => s.substring(1).toUpperCase())
@@ -39,15 +39,14 @@ module.exports = (app) => {
     for(let i = 0, len = names.length; i < len; ++i) {
       if(i === len - 1) { // 文件
         const ControllerModule = require(path.resolve(file))(app)
-        tempController[name[i]] = new ControllerModule()
+        tempController[names[i]] = new ControllerModule()
       } else { // 文件夹
-        if (!tempController[name[i]]) {
-          tempController[name[i]] = {}
+        if (!tempController[names[i]]) {
+          tempController[names[i]] = {}
         }
-        tempController = tempController[name[i]]
+        tempController = tempController[names[i]]
       }
     }
   })
-
   app.controller = controllers
 }
