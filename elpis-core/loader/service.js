@@ -28,7 +28,7 @@ module.exports = (app) => {
     let name = path.resolve(file)
 
     // 截取路径 app/services/customModule/custom-service.js => customModule/custom-service
-    name = name.substring(name.lastIndexOf(`service${sep}`) + `services${sep}`.length, name.lastIndexOf('.'))
+    name = name.substring(name.lastIndexOf(`service${sep}`) + `service${sep}`.length, name.lastIndexOf('.'))
 
     // 把 '-' 统一改为驼峰式 custom-module/custom-service.js => customModule.customService
     name = name.replace(/[_-][a-z]/ig, (s) => s.substring(1).toUpperCase())

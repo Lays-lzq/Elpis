@@ -1,4 +1,7 @@
 const ElpisCore = require('./elpis-core')
 
 // 启动项目
-ElpisCore.start()
+ElpisCore.start({
+  name: 'Elpis',
+  homePage: '/view/page1'
+})
