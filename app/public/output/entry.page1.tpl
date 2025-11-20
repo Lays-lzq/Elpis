@@ -13,6 +13,7 @@
   <button onclick="handelClick()">发送请求</button>
 </body>
 <!-- <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script> -->
+<script src="https://cdn.jsdelivr.net/npm/js-md5@0.8.3/src/md5.min.js"></script>
 <script type="text/javascript">
   try {
     window.env = document.getElementById('env').value
@@ -24,7 +25,19 @@
     console.log(error)
   }
   function handelClick() {
-    fetch('/api/project/list')
+    const st = Date.now()
+    const signKey = 'asd123asd123a123sda123s123das123d123asd123123'
+    const signature = md5(`${signKey}_${st}`)
+    fetch(`/api/project/list?page=1&pageSize=10`, {
+      headers: {
+        's_sign': signature,
+        's_t': st
+      },
+      data: {
+        name: 'test'
+      },
+      method: 'GET',
+    })
       .then(response => {
         if (response.data.success) {
           console.log(response.data.data)

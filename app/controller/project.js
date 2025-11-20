@@ -1,17 +1,16 @@
 module.exports = (app) => {
-  return class ProjectController {
+  const BaseController = require('./base')(app)
+  return class ProjectController extends BaseController {
     /**
      * 获取项目列表
      * @param {object} ctx 上下文
      */
     async getList(ctx) {
+      const { page, pageSize } = ctx.query
+      console.log(page, pageSize)
       const { project: projectService } = app.service
-      const res = await projectService.getList()
-      ctx.status = 200
-      ctx.body = {
-        success: true,
-        data: res,
-      }
+      const projectList = await projectService.getList()
+      this.success(ctx, projectList)
     }
   }
 }

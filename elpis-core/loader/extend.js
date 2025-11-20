@@ -26,7 +26,7 @@ module.exports = (app) => {
     let name = path.resolve(file)
 
     // 截取路径 app/extends/custom-extend.js => custom-extend
-    name = name.substring(name.lastIndexOf(`extend${sep}`) + `extends${sep}`.length, name.lastIndexOf('.'))
+    name = name.substring(name.lastIndexOf(`extend${sep}`) + `extend${sep}`.length, name.lastIndexOf('.'))
 
     // 把 '-' 统一改为驼峰式 custom-extend.js => customExtend
     name = name.replace(/[_-][a-z]/ig, (s) => s.substring(1).toUpperCase())

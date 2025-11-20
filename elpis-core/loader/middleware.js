@@ -28,7 +28,7 @@ module.exports = (app) => {
     let name = path.resolve(file)
 
     // 截取路径 app/middlewares/customModule/customMiddleware.js => customModule/custom-middleware
-    name = name.substring(name.lastIndexOf(`middleware${sep}`) + `middlewares${sep}`.length, name.lastIndexOf('.'))
+    name = name.substring(name.lastIndexOf(`middleware${sep}`) + `middleware${sep}`.length, name.lastIndexOf('.'))
 
     // 把 '-' 统一改为驼峰式 custom-module/custom-middleware.js => customModule.customMiddleware
     name = name.replace(/[_-][a-z]/ig, (s) => s.substring(1).toUpperCase())
