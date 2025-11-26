@@ -1,0 +1,14 @@
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+input:-webkit-autofill {
+  /* 覆盖自动填充背景颜色 */
+  -webkit-box-shadow: 0 0 0 1000px white #121212 !important;
+}

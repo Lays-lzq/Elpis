@@ -1,10 +1,11 @@
 <template>
   <div>
-    <h1>Page1</h1>
-    <input
+    <h1>Page2</h1>
+    <el-input
+      style="width: 200px;"
       v-model="content"
       type="text"
-    >
+    />
     <div>{{ content }}</div>
   </div>
 </template>

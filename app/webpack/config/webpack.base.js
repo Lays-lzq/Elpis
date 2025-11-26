@@ -99,10 +99,12 @@ module.exports = {
     // 把第三方库暴露到 window context 中
     new webpack.ProvidePlugin({
       Vue: 'vue',
+      axios: 'axios',
+      _: 'lodash',
     }),
     // 初始化全局常量
     new webpack.DefinePlugin({
-      'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV),
+      // 'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV),
       __VUE_OPTIONS_API__: true, // 支持 vue 解析 options API
       __VUE_PROD_DEVTOOLS__: false, // 禁用 vue 的开发工具
       __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: false, // 禁用生产环境显示 "水合" 信息
